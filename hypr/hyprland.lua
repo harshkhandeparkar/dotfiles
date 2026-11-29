@@ -52,6 +52,6 @@ hl.config({
 		smart_split = true,
 	},
 	animations = {
-		enabled = false,
+		enabled = true,
 	}
 })
