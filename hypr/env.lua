@@ -1,6 +1,3 @@
--- env.lua
--- Converts environment variables from env.conf to Lua module format.
-
 -- For GPUs. https://wiki.hyprland.org/Nvidia/#how-to-get-hyprland-to-possibly-work-on-nvidia
 hl.env("LIBVA_DRIVER_NAME", "radeonsi")
 hl.env("VDPAU_DRIVER", "radeonsi")
