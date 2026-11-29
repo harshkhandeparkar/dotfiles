@@ -16,7 +16,7 @@ hl.monitor({
 hl.on("hyprland.start", function()
 	-- hl.exec_cmd("obsidian", { workspace = "1", no_focus = true })
 	hl.exec_cmd("thunderbird", { workspace = "1 silent" })
-	hl.exec_cmd("slack", { workspace = "2 silent" })
+	-- hl.exec_cmd("slack", { workspace = "2 silent" })
 	hl.exec_cmd("sleep 5 && discord --ozone-platform-hint=auto", { workspace = "2 silent" }) -- Sleep because for whatever reason discord doesn't open otherwise
 	hl.exec_cmd("spotify", { workspace = "3 silent" })
 

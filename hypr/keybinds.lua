@@ -14,8 +14,8 @@ hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd("socat - UNIX-CONNECT:/run/user/1000/
 hl.bind("F1", hl.dsp.exec_cmd("sh $HOME/.config/hypr/scripts/osd audio-mute"), { repeating = true }) -- F1:  Toggle audio mute
 
 -- Volume Controls
-hl.bind("F2", hl.dsp.exec_cmd("sh $HOME/.config/hypr/scripts/osd audio-up"), { repeating = true }) -- F2: Increase volume (Corrected mapping based on comments)
 hl.bind("F3", hl.dsp.exec_cmd("sh $HOME/.config/hypr/scripts/osd audio-down"), { repeating = true }) -- F3: Decrease volume
+hl.bind("F4", hl.dsp.exec_cmd("sh $HOME/.config/hypr/scripts/osd audio-up"), { repeating = true })   -- F4: Increase volume
 
 -- Brightness Controls
 hl.bind("F9", hl.dsp.exec_cmd("sh $HOME/.config/hypr/scripts/osd brightness-down"), { repeating = true }) -- F9: Increase brightness (Brightness up)
@@ -32,12 +32,12 @@ hl.bind("F7", hl.dsp.exec_cmd("playerctl next")) -- F7: Next track
 -- Capture area modifier = SHIFT
 -- Capture window modifier = ALT
 
--- bind = ,          PRINT, exec, grimblast --notify --cursor copysave output
--- bind = CTRL,      PRINT, exec, grimblast --notify --cursor copy output
--- bind = ALT,       PRINT, exec, grimblast --notify copysave active
--- bind = CTRLALT,   PRINT, exec, grimblast --notify copy active
--- bind = SHIFT,     PRINT, exec, grimblast --notify copysave area
--- bind = CTRLSHIFT, PRINT, exec, grimblast --notify copy area
+hl.bind("PRINT", hl.dsp.exec_cmd("grimblast --notify --cursor copysave output"))
+hl.bind("CTRL + PRINT", hl.dsp.exec_cmd("grimblast --notify --cursor copy output"))
+hl.bind("ALT + PRINT", hl.dsp.exec_cmd("grimblast --notify --cursor copy output"))
+hl.bind("CTRL + ALT + PRINT", hl.dsp.exec_cmd("grimblast --notify --cursor copy active"))
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("grimblast --notify --cursor copysave area"))
+hl.bind("CTRL + SHIFT + PRINT", hl.dsp.exec_cmd("grimblast --notify --cursor copy area"))
 
 -- -- Zen mode (Miscellaneous)
 -- bind = $mainMod, Z, exec, $HOME/.config/hypr/scripts/toggle_zen_mode
@@ -74,23 +74,23 @@ hl.bind(mainMod .. "+ TAB", hl.dsp.focus({monitor = "+1"}))                     
 hl.bind(mainMod .. "+ SHIFT + TAB", hl.dsp.window.move({monitor = "+1", follow = false})) -- Move window to the next monitor
 
 -- -- Scroll through existing workspaces
-hl.bind(mainMod .. "+ J", hl.dsp.focus({workspace = "+1"})) -- Workspace +1 (below)
-hl.bind(mainMod .. "+ K", hl.dsp.focus({workspace = "-1"})) -- Workspace -1 (above)
+hl.bind(mainMod .. "+ J", hl.dsp.focus({workspace = "r+1"})) -- Workspace +1 (below)
+hl.bind(mainMod .. "+ K", hl.dsp.focus({workspace = "r-1"})) -- Workspace -1 (above)
 
 -- -- Move active window to workspace -1/+1
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({workspace = "+1"}))
 hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({workspace = "-1"}))
 
--- -- Switch workspaces (on monitor 1, which are 1-5) with mainMod + [1-5]
-hl.bind(mainMod .. " + 1", hl.dsp.focus({workspace = "1"}))
-hl.bind(mainMod .. " + 2", hl.dsp.focus({workspace = "2"}))
-hl.bind(mainMod .. " + 3", hl.dsp.focus({workspace = "3"}))
-hl.bind(mainMod .. " + 4", hl.dsp.focus({workspace = "4"}))
-hl.bind(mainMod .. " + 5", hl.dsp.focus({workspace = "5"}))
+-- -- Switch workspaces (on monitor 1, which are 1-5) with mainMod + SHIFT + [1-5]
+hl.bind(mainMod .. " + SHIFT + 1", hl.dsp.focus({workspace = "1"}))
+hl.bind(mainMod .. " + SHIFT + 2", hl.dsp.focus({workspace = "2"}))
+hl.bind(mainMod .. " + SHIFT + 3", hl.dsp.focus({workspace = "3"}))
+hl.bind(mainMod .. " + SHIFT + 4", hl.dsp.focus({workspace = "4"}))
+hl.bind(mainMod .. " + SHIFT + 5", hl.dsp.focus({workspace = "5"}))
 
--- -- Switch workspaces (on monitor 2, which are 6-10) with mainMod + SHIFT + [1-5]
-hl.bind(mainMod .. " + SHIFT + 1", hl.dsp.focus({workspace = "6"}))
-hl.bind(mainMod .. " + SHIFT + 2", hl.dsp.focus({workspace = "7"}))
-hl.bind(mainMod .. " + SHIFT + 3", hl.dsp.focus({workspace = "8"}))
-hl.bind(mainMod .. " + SHIFT + 4", hl.dsp.focus({workspace = "9"}))
-hl.bind(mainMod .. " + SHIFT + 5", hl.dsp.focus({workspace = "10"}))
+-- -- Switch workspaces (on monitor 2 (external, primary), which are 6-10) with mainMod + [1-5]
+hl.bind(mainMod .. " + 1", hl.dsp.focus({workspace = "6"}))
+hl.bind(mainMod .. " + 2", hl.dsp.focus({workspace = "7"}))
+hl.bind(mainMod .. " + 3", hl.dsp.focus({workspace = "8"}))
+hl.bind(mainMod .. " + 4", hl.dsp.focus({workspace = "9"}))
+hl.bind(mainMod .. " + 5", hl.dsp.focus({workspace = "10"}))

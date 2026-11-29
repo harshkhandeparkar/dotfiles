@@ -1,3 +1,4 @@
+# No longer used (eww based OSD, replaced with ashell now)
 osd() {
 	eww update osd_type=$1
 	window_open=
@@ -30,34 +31,44 @@ get_brightness_level() {
 # For Wireplumber
 case $1 in
 "audio-up")
-	wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 1
-	eww update audio_level=$(get_audio_level)
+# Eww based no longer used OSD
+#   wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 1
+#   eww update audio_level=$(get_audio_level)
+#   osd audio
 
-	osd audio
+ashell msg volume-up
 ;;
 "audio-down")
-	wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-	eww update audio_level=$(get_audio_level)
+# Eww based no longer used OSD
+#	wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+#	eww update audio_level=$(get_audio_level)
+#	osd audio
 
-	osd audio
+ashell msg volume-down
 ;;
 "audio-mute")
-	wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-	eww update audio_level=$(get_audio_level) audio_mute=$(is_muted)
+# Eww based no longer used OSD
+#	wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+#	eww update audio_level=$(get_audio_level) audio_mute=$(is_muted)
+#	osd audio
 
-	osd audio
+ashell msg volume-toggle-mute
 ;;
 "brightness-up")
-	brightnessctl set 5%+
-	eww update brightness_level=$(get_brightness_level)
+# Eww based no longer used OSD
+#	brightnessctl set 5%+
+#	eww update brightness_level=$(get_brightness_level)
+#	osd brightness
 
-	osd brightness
+ashell msg brightness-up
 ;;
 "brightness-down")
-	brightnessctl set 5%-
-	eww update brightness_level=$(get_brightness_level)
+# Eww based no longer used OSD
+#	brightnessctl set 5%-
+#	eww update brightness_level=$(get_brightness_level)
+#	osd brightness
 
-	osd brightness
+ashell msg brightness-down
 ;;
 *)
 	echo "no option specified."
