@@ -4,11 +4,7 @@ remove_dirs() {
 	rm -r ~/.config/cava
 	# rm -r ~/.config/eww
 	rm -r ~/.config/hypr
-	rm -r ~/.config/rofi
-	# rm -r ~/.config/swaync
-	# rm -r ~/.config/kitty
 	rm -r ~/.config/fastfetch
-	rm ~/.config/rofimoji.rc
 	rm -r ~/.config/nvim
 	rm -r ~/.config/walker
 	rm -r ~/.config/ashell
@@ -33,11 +29,7 @@ install() {
 	$1 ./cava ~/.config/
 	# $1 ./eww ~/.config/
 	$1 ./hypr ~/.config/
-	$1 ./rofi ~/.config/
-	# $1 ./swaync ~/.config/
-	# $1 ./kitty ~/.config/
 	$1 ./fastfetch ~/.config/
-	$1 ./rofimoji/rofimoji.rc ~/.config/rofimoji.rc
 	$1 ./nvim ~/.config/
 	$1 ./spotify/spotify-flags.conf ~/.config
 	$1 ./walker ~/.config
