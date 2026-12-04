@@ -12,6 +12,13 @@ hl.monitor({
 	output = BACKUP_MONITOR, mode = "preferred", position = "0x0"
 })
 
+-- Put firefox on workspace 6 when booting
+local firefox_boot_rule = hl.window_rule({
+    name = "firefox-initial-boot",
+    match = { initial_class = "^firefox$" },
+    workspace = "6 silent"
+  })
+
 -- Startup applications
 hl.on("hyprland.start", function()
 	-- hl.exec_cmd("obsidian", { workspace = "1", no_focus = true })
@@ -21,8 +28,13 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("spotify", { workspace = "3 silent" })
 
 	-- Monitor 2 stuff
-	hl.exec_cmd("sleep 10 && firefox", { workspace = "6 silent" }) -- The delay is because firefox otherwise opens on whatever workspace is active
+	hl.exec_cmd("firefox")     -- The delay is because firefox otherwise opens on whatever workspace is active
 	hl.exec_cmd("kdeconnectd") -- KDE CONNECT!
+
+	-- Remove the firefox rule once firefox has properly booted (give 10s)
+	hl.timer(function ()
+		firefox_boot_rule:set_enabled(false)
+	end, { timeout = 10000, type = "oneshot" })
 end)
 
 -- WORKSPACE RULES

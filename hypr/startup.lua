@@ -8,6 +8,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprsunset")
     hl.exec_cmd("wl-clip-persist --clipboard regular")
     hl.exec_cmd("ashell")
+    hl.exec_cmd("$HOME/.config/dotfiles/ashell/toggle-vis")
     
     -- Background Services
     hl.exec_cmd("walker --gapplication-service")

@@ -1,4 +1,4 @@
-outputs = { Targets = ["eDP-1"] }
+outputs = { Targets = ["eDP-1", "DP-1"] }
 enable_esc_key = true
 
 [appearance]
@@ -34,7 +34,7 @@ show_brightness_percentage = true
 enabled = true
 
 [modules]
-left = [ "MediaPlayer" ]
+left = [ "Workspaces", "MediaPlayer" ]
 center = [ "Tempo" ]
 right = [ "SystemInfo", "Tray", ["Privacy", "Settings", "Notifications"] ]
 
@@ -44,9 +44,10 @@ indicators = [ "Cpu", "Memory" ]
 format = "Amount"
 
 [media_player]
+max_text_length = 45
 indicator_format = "IconAndText"
 menu_visualizer = true
-indicator_visualizer = "After"
+# indicator_visualizer = "Background"
 
 [settings]
 lock_cmd = "hyprlock"
@@ -69,7 +70,7 @@ audio_indicator_format = "Icon"
 microphone_indicator_format = "Icon"
 
 [workspaces]
-visibility_mode = "All"
+visibility_mode = "MonitorSpecific"
 group_by_monitor = true
 indicator_format = "NameAndIcons"
 
